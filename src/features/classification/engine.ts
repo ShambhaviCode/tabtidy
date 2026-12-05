@@ -214,7 +214,10 @@ export function decide(signals: Signal[]): Classification {
   const strength = 1 - Math.exp(-2.5 * bestScore);
   const confidence = Math.max(0.05, Math.min(0.99, strength * (0.4 + 0.6 * dominance)));
   const supporting = signals.filter((s) => s.category === best).sort((a, b) => b.weight - a.weight);
-  const explanation = supporting.slice(0, 2).map((s) => s.detail).join('; ');
+  const explanation = supporting
+    .slice(0, 2)
+    .map((s, i) => (i === 0 || /^\S+\.\S/.test(s.detail) ? s.detail : s.detail.charAt(0).toLowerCase() + s.detail.slice(1)))
+    .join('; ');
 
   return { category: best, confidence: round2(confidence), explanation, signals };
 }

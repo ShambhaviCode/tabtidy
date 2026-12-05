@@ -2,9 +2,9 @@
   "name": "tabtidy",
   "private": true,
   "version": "0.1.0",
-  "description": "TabTidy — less chaos, more clarity. Intelligent, private browser tab and workspace management.",
+  "description": "TabTidy \u2014 less chaos, more clarity. Intelligent, private browser tab and workspace management.",
   "type": "module",
-  "license": "MIT",
+  "license": "UNLICENSED",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit -p tsconfig.json && vite build && node scripts/postbuild.mjs",
@@ -12,7 +12,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "bench": "vitest run --config vitest.bench.config.ts",
-    "zip": "node scripts/zip.mjs"
+    "zip": "node scripts/zip.mjs",
+    "site": "node scripts/build-landing.mjs",
+    "e2e": "python3 tests/e2e/run_e2e.py"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",

@@ -1,0 +1,164 @@
+{
+  "passed": 31,
+  "failed": 0,
+  "timings": {
+    "popup_ready_ms": 104
+  },
+  "results": [
+    {
+      "check": "extension loads and service worker starts",
+      "ok": true,
+      "detail": "olhmcncknlbppjkledlchoedjkmjbaep"
+    },
+    {
+      "check": "install opens the welcome page",
+      "ok": true,
+      "detail": "about:blank, chrome-extension://olhmcncknlbppjkledlchoedjkmjbaep/workspace.html#welcome"
+    },
+    {
+      "check": "test browser has real tabs in two windows",
+      "ok": true,
+      "detail": "window 1: 31 tabs"
+    },
+    {
+      "check": "popup shows the real tab count for the window",
+      "ok": true,
+      "detail": "TabTidy 31 tabs"
+    },
+    {
+      "check": "preview proposes Development, Shopping and Work groups",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "preview groups unknown intranet site by name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "approved groups were created in Chrome",
+      "ok": true,
+      "detail": "Work, Development, Learning, Acmecorp"
+    },
+    {
+      "check": "unticked group was not created",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "organizing never closes tabs",
+      "ok": true,
+      "detail": "31 -> 31"
+    },
+    {
+      "check": "pinned tabs stay pinned and ungrouped",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "each group is contiguous in the tab strip",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "undo restores original order exactly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "undo removes the groups it created",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "check": "one-click Tidy groups the window",
+      "ok": true,
+      "detail": "Work, Development, Learning, Shopping, Acmecorp"
+    },
+    {
+      "check": "tidying twice reuses groups instead of duplicating",
+      "ok": true,
+      "detail": "Work, Development, Learning, Shopping, Acmecorp"
+    },
+    {
+      "check": "duplicates found via normalization (tracking param, #fragment)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "duplicates close only after confirmation",
+      "ok": true,
+      "detail": "35 -> 33"
+    },
+    {
+      "check": "search + Enter switches to the matching tab",
+      "ok": true,
+      "detail": "https://www.coursera.org/learn/cloud-computing/lecture/Xk2"
+    },
+    {
+      "check": "workspace saved to local storage",
+      "ok": true,
+      "detail": "29 tabs"
+    },
+    {
+      "check": "saved workspace keeps pins and groups",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "restricted chrome:// page stored, not opened as data",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "search covers workspace names and tab titles",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "restoring a session reopens only what is missing",
+      "ok": true,
+      "detail": "+3 tabs"
+    },
+    {
+      "check": "restored tabs include the closed window",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "restoring twice is idempotent",
+      "ok": true,
+      "detail": "34 -> 34"
+    },
+    {
+      "check": "recently closed lists real closed tabs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "user rule classifies an unknown site",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "background keeps a restart snapshot",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "after a browser restart, previous tabs are kept as a session",
+      "ok": true,
+      "detail": "Before restart, Dec 6, 2:46 AM"
+    },
+    {
+      "check": "workspaces persist across restart",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "no console errors in extension pages",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
