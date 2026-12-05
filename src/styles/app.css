@@ -1,0 +1,211 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/bricolage-grotesque';
+
+/*
+  TabTidy design tokens.
+  Brand palette (fixed): paper, ink, coral, lavender, mint, butter, cobalt.
+  Coral is the one action colour. Cobalt is focus/selection. Pastels are only
+  used as category tints. Everything else is paper and ink.
+*/
+
+:root {
+  --tt-bg: #faf8f3;
+  --tt-surface: #ffffff;
+  --tt-sunken: #f3f0e8;
+  --tt-fg: #24232b;
+  --tt-muted: #6f6b76;
+  --tt-faint: #a29ea8;
+  --tt-line: #e8e5df;
+  --tt-line-strong: #d9d5cc;
+  --tt-coral: #ff725e;
+  --tt-coral-ink: #c8402c;
+  --tt-coral-hover: #ff5f48;
+  --tt-cobalt: #526bff;
+  --tt-lavender: #dcd5ff;
+  --tt-mint: #cde9d5;
+  --tt-butter: #f5ddaa;
+  --tt-shadow: 0 1px 0 rgb(36 35 43 / 0.04), 0 2px 8px -2px rgb(36 35 43 / 0.08);
+  --tt-shadow-pop: 0 1px 0 rgb(36 35 43 / 0.04), 0 12px 32px -8px rgb(36 35 43 / 0.22);
+  --tt-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --tt-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --tt-bg: #18171d;
+  --tt-surface: #211f27;
+  --tt-sunken: #1d1c22;
+  --tt-fg: #f3f0e9;
+  --tt-muted: #aaa6b0;
+  --tt-faint: #77737e;
+  --tt-line: #312f38;
+  --tt-line-strong: #403d48;
+  --tt-coral-ink: #ff8f7e;
+  --tt-cobalt: #7d8eff;
+  --tt-shadow: 0 1px 0 rgb(0 0 0 / 0.2), 0 2px 10px -2px rgb(0 0 0 / 0.4);
+  --tt-shadow-pop: 0 1px 0 rgb(0 0 0 / 0.3), 0 16px 40px -8px rgb(0 0 0 / 0.6);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--tt-bg);
+  --color-surface: var(--tt-surface);
+  --color-sunken: var(--tt-sunken);
+  --color-fg: var(--tt-fg);
+  --color-muted: var(--tt-muted);
+  --color-faint: var(--tt-faint);
+  --color-line: var(--tt-line);
+  --color-line-strong: var(--tt-line-strong);
+  --color-coral: var(--tt-coral);
+  --color-coral-ink: var(--tt-coral-ink);
+  --color-coral-hover: var(--tt-coral-hover);
+  --color-cobalt: var(--tt-cobalt);
+  --color-lavender: var(--tt-lavender);
+  --color-mint: var(--tt-mint);
+  --color-butter: var(--tt-butter);
+  --color-ink: #24232b;
+  --color-paper: #faf8f3;
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --shadow-card: var(--tt-shadow);
+  --shadow-pop: var(--tt-shadow-pop);
+  --ease-out-soft: var(--tt-ease);
+  --ease-spring: var(--tt-spring);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--tt-bg);
+    color: var(--tt-fg);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.45;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  :focus-visible {
+    outline: 2px solid var(--tt-cobalt);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--tt-cobalt) 28%, transparent);
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@layer components {
+  .display {
+    font-family: var(--font-display);
+    font-variation-settings: 'wdth' 92, 'opsz' 48;
+    letter-spacing: -0.025em;
+    line-height: 1.02;
+    font-weight: 650;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum';
+  }
+  .hairline {
+    border-color: var(--tt-line);
+  }
+  .scroll-area {
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--tt-line-strong) transparent;
+  }
+  .skeleton {
+    background: linear-gradient(90deg, var(--tt-sunken) 0%, var(--tt-line) 50%, var(--tt-sunken) 100%);
+    background-size: 200% 100%;
+    animation: tt-shimmer 1.3s linear infinite;
+    border-radius: 6px;
+  }
+  /* Browser-tab silhouette used across the identity (logo, chips, card tabs). */
+  .tab-shape {
+    clip-path: polygon(8% 100%, 16% 8%, 22% 0, 78% 0, 84% 8%, 92% 100%);
+  }
+}
+
+@keyframes tt-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+@keyframes tt-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+}
+@keyframes tt-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes tt-settle {
+  from {
+    opacity: 0;
+    transform: translate(var(--from-x, 0), var(--from-y, 0)) rotate(var(--from-r, 0deg));
+  }
+}
+@keyframes tt-stamp {
+  0% {
+    transform: scale(1.4) rotate(-8deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(0.96) rotate(-3deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(-4deg);
+  }
+}
+
+.animate-pop-in {
+  animation: tt-pop-in 220ms var(--tt-ease) both;
+}
+.animate-fade {
+  animation: tt-fade 180ms ease-out both;
+}
+.animate-settle {
+  animation: tt-settle 520ms var(--tt-spring) both;
+}
+.animate-stamp {
+  animation: tt-stamp 520ms var(--tt-spring) both;
+}
+
+/* Reduced motion: system preference or the in-app setting. */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full']) *,
+  :root:not([data-motion='full']) *::before,
+  :root:not([data-motion='full']) *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+:root[data-motion='reduce'] *,
+:root[data-motion='reduce'] *::before,
+:root[data-motion='reduce'] *::after {
+  animation-duration: 1ms !important;
+  animation-delay: 0ms !important;
+  transition-duration: 1ms !important;
+  transition-delay: 0ms !important;
+}
+
+dialog::backdrop {
+  background: rgb(24 23 29 / 0.42);
+  backdrop-filter: blur(2px);
+}

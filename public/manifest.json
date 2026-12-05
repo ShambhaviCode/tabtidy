@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "TabTidy",
+  "short_name": "TabTidy",
+  "version": "0.1.0",
+  "description": "Less chaos. More clarity. Group, search and save your tabs. Private by design: everything stays on your computer.",
+  "minimum_chrome_version": "120",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "TabTidy",
+    "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" }
+  },
+  "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "permissions": ["tabs", "tabGroups", "storage", "sessions", "favicon"],
+  "commands": {
+    "_execute_action": { "suggested_key": { "default": "Alt+Shift+T" }, "description": "Open TabTidy" },
+    "open-workspace": { "suggested_key": { "default": "Alt+Shift+W" }, "description": "Open the TabTidy workspace page" }
+  },
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'self'; base-uri 'none'; form-action 'none'" }
+}

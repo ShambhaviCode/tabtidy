@@ -1,0 +1,52 @@
+{
+  "measuredAt": "2026-12-05T21:09:54.932Z",
+  "node": "v22.23.5",
+  "results": {
+    "search_100": {
+      "buildMs": {
+        "median": 0.12,
+        "p95": 1.81
+      },
+      "perQueryMs": {
+        "median": 0.077,
+        "p95": 0.215
+      }
+    },
+    "search_1000": {
+      "buildMs": {
+        "median": 1.21,
+        "p95": 3.12
+      },
+      "perQueryMs": {
+        "median": 0.312,
+        "p95": 0.43
+      }
+    },
+    "search_5000": {
+      "buildMs": {
+        "median": 12.11,
+        "p95": 15.07
+      },
+      "perQueryMs": {
+        "median": 1.345,
+        "p95": 1.668
+      }
+    },
+    "classify_1000": {
+      "median": 6.46,
+      "p95": 14.62
+    },
+    "plan_1000": {
+      "median": 7.5,
+      "p95": 8.33
+    },
+    "duplicates_5000": {
+      "median": 5.62,
+      "p95": 9.11
+    },
+    "reduce_1000": {
+      "median": 0.04,
+      "p95": 0.09
+    }
+  }
+}
