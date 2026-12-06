@@ -15,7 +15,7 @@ import http.server, json, os, pathlib, shutil, ssl, subprocess, sys, tempfile, t
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-DIST = ROOT / 'dist'
+DIST = pathlib.Path(os.environ.get('TABTIDY_EXT_DIR', ROOT / 'dist'))
 OUT = ROOT / 'tests/e2e/out'
 CHROME = sys.argv[1] if len(sys.argv) > 1 else '/usr/bin/google-chrome'
 

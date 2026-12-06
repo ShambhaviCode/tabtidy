@@ -18,7 +18,7 @@
 | 12 | Interface polished | ✅ (headless review) | screenshots in `launch/screenshots`; needs a human pass on real hardware |
 | 13 | Core workflows pass tests | ✅ | 95 unit, 31/31 e2e |
 | 14 | Permissions documented | ✅ | docs/PERMISSIONS.md, Settings page |
-| 15 | README and launch assets | ✅ | README, landing page + live demo, screenshots, 18 s video, privacy policy draft, issue templates |
+| 15 | README and launch assets | ✅ | README, landing page + live demo, screenshots, 21 s video, privacy policy draft, issue templates |
 
 ## Complete
 
@@ -26,10 +26,11 @@ Popup (home, preview, success, empty, loading, error, duplicates, save, restore,
 
 ## Incomplete
 
-- **Manual QA on real hardware**: toolbar popup on Windows/macOS, screen readers, keyboard-only pass, very large real profiles. See the checklist in TESTING.md.
-- **Chrome Web Store**: not submitted. Needs a developer account, store listing copy, the privacy-practices form (data use: "website content: no; web history: used locally, not transferred"), and review. The landing page says so and does not claim availability.
-- **GitHub push**: the code is committed locally; this session couldn't push to `ShambhaviCode/tabtidy` (no GitHub App access).
-- **License**: not chosen.
+- **GitHub push:** blocked. The Claude GitHub App isn't installed on `ShambhaviCode/tabtidy`, so pushes from Claude's sessions return 403. All commits are ready locally and in `tabtidy.bundle`.
+- **Landing page hosting:** no hosting project existed. `.github/workflows/pages.yml` deploys `site/` to GitHub Pages once the code is pushed and Pages is set to "GitHub Actions". Until then, the only hosted copy is a private claude.ai page owned by the repo owner.
+- **Manual QA on real hardware:** toolbar popup on Windows and macOS, screen readers, keyboard-only pass, very large real profiles. See the checklist in TESTING.md.
+- **Chrome Web Store:** not submitted (needs the owner's developer account and explicit go-ahead).
+- **License:** not chosen.
 
 ## Deferred (by design)
 

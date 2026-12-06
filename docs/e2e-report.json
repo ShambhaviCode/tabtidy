@@ -2,18 +2,18 @@
   "passed": 31,
   "failed": 0,
   "timings": {
-    "popup_ready_ms": 106
+    "popup_ready_ms": 99
   },
   "results": [
     {
       "check": "extension loads and service worker starts",
       "ok": true,
-      "detail": "olhmcncknlbppjkledlchoedjkmjbaep"
+      "detail": "hkkkfmdndmmfgddiplcmmpbmmdljfdcj"
     },
     {
       "check": "install opens the welcome page",
       "ok": true,
-      "detail": "about:blank, chrome-extension://olhmcncknlbppjkledlchoedjkmjbaep/workspace.html#welcome"
+      "detail": "about:blank, chrome-extension://hkkkfmdndmmfgddiplcmmpbmmdljfdcj/workspace.html#welcome"
     },
     {
       "check": "test browser has real tabs in two windows",
@@ -148,7 +148,7 @@
     {
       "check": "after a browser restart, previous tabs are kept as a session",
       "ok": true,
-      "detail": "Before restart, Dec 6, 9:29 AM"
+      "detail": "Before restart, Dec 6, 9:55 AM"
     },
     {
       "check": "workspaces persist across restart",

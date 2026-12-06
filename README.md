@@ -21,9 +21,9 @@ One click sorts your open tabs into Chrome tab groups. You see the plan first, e
 
 <p>
   <a href="#install"><strong>Install</strong></a> &nbsp;·&nbsp;
-  <a href="launch/tabtidy-demo.mp4"><strong>Watch the 18-second demo</strong></a> &nbsp;·&nbsp;
-  <a href="#run-locally"><strong>Run the live demo locally</strong></a> &nbsp;·&nbsp;
-  <a href="landing/index.html"><strong>Landing page source</strong></a>
+  <a href="launch/tabtidy-demo.mp4"><strong>Watch the 21-second demo</strong></a> &nbsp;·&nbsp;
+  <a href="#landing-page-and-live-demo"><strong>Landing page and live demo</strong></a> &nbsp;·&nbsp;
+  <a href="#run-locally"><strong>Run it locally</strong></a>
 </p>
 
 <br/>
@@ -153,6 +153,19 @@ No network requests, no account, no analytics, no cloud AI. Sorting runs on rule
 
 <p align="center"><img src="assets/readme/all-tabs-grouped.png" width="760" alt="All tabs page showing pinned tabs and Development, Shopping and Learning groups" /></p>
 <p align="center"><sub><b>All tabs</b>, by window and group, after tidying. Right-click any tab for Copy address, Add to favorites, Add to a workspace or Close.</sub></p>
+
+<br/>
+
+<a id="landing-page-and-live-demo"></a>
+
+## 🌐 Landing page and live demo
+
+The landing page in [`landing/`](landing/index.html) embeds a **working demo**: TabTidy's real interface inside a sample browser with 38 tabs and a live tab strip. Press Tidy and the strip turns into coloured groups; Undo, search, duplicates, workspaces and sessions all work.
+
+- **Hosting:** [`.github/workflows/pages.yml`](.github/workflows/pages.yml) builds the extension, then the landing site, and deploys it to GitHub Pages on every push to `main`. Turn it on once under **Settings → Pages → Source: GitHub Actions**. The site will then be at this repository's GitHub Pages address.
+- **Locally:** `npm run build && npm run site`, then serve `site/` (for example `python3 -m http.server --directory site`). The demo alone is at `demo.html` under `npm run dev`.
+
+<p align="center"><img src="landing/og.png" width="760" alt="The TabTidy landing page hero: oversized condensed headline over stacked tab-shaped folders with the popup" /></p>
 
 <br/>
 
@@ -396,12 +409,12 @@ tabtidy/
 │   │   └── entitlements.ts          plan seam (not enforced)
 │   ├── hooks/  types/  styles/  utils/
 ├── tests/                           7 Vitest suites, benchmarks, e2e/ (Playwright)
-├── landing/                         landing page source
+├── landing/                         landing page source (editorial site + embedded demo)
 ├── launch/                          screenshots, demo video, social image
 ├── assets/readme/                   images used in this README
 ├── docs/                            architecture, privacy, research, testing, status
 ├── scripts/                         post-build checks, zip, landing build, icons, video
-└── .github/                         CI workflow, issue templates
+└── .github/                         CI and Pages deploy workflows, issue templates
 ```
 
 <br/>

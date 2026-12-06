@@ -16,9 +16,9 @@
 
 ## Real Chrome: `npm run e2e`
 
-`tests/e2e/run_e2e.py` loads `dist/` into Chrome for Testing, serves realistic pages for real hostnames from a local HTTPS server (`--host-resolver-rules`, nothing reaches the internet), and drives the actual UI with Playwright while asserting on real `chrome.tabs` / `chrome.tabGroups` / `chrome.storage` state. It restarts the browser on the same profile to test recovery.
+`tests/e2e/run_e2e.py` loads `dist/` (or, with `TABTIDY_EXT_DIR`, the unzipped release zip) into Chrome for Testing, serves realistic pages for real hostnames from a local HTTPS server (`--host-resolver-rules`, nothing reaches the internet), and drives the actual UI with Playwright while asserting on real `chrome.tabs` / `chrome.tabGroups` / `chrome.storage` state. It restarts the browser on the same profile to test recovery.
 
-Latest run: **31 of 31 checks passed** (`tests/e2e/out/report.json`), including:
+Latest run: **31 of 31 checks passed** against the unzipped release zip (`docs/e2e-report.json`), including:
 
 - install opens the welcome page; popup shows the real tab count
 - preview proposes groups; an unticked group is not created; site grouping for an unknown intranet
