@@ -21,7 +21,6 @@ One click sorts your open tabs into Chrome tab groups. You see the plan first, e
 
 <p>
   <a href="#install"><strong>Install</strong></a> &nbsp;·&nbsp;
-  <a href="launch/tabtidy-demo.mp4"><strong>Watch the 21-second demo</strong></a> &nbsp;·&nbsp;
   <a href="#landing-page-and-live-demo"><strong>Landing page and live demo</strong></a> &nbsp;·&nbsp;
   <a href="#run-locally"><strong>Run it locally</strong></a>
 </p>
@@ -410,10 +409,10 @@ tabtidy/
 │   ├── hooks/  types/  styles/  utils/
 ├── tests/                           7 Vitest suites, benchmarks, e2e/ (Playwright)
 ├── landing/                         landing page source (editorial site + embedded demo)
-├── launch/                          screenshots, demo video, social image
+├── launch/                          screenshots and social image
 ├── assets/readme/                   images used in this README
 ├── docs/                            architecture, privacy, research, testing, status
-├── scripts/                         post-build checks, zip, landing build, icons, video
+├── scripts/                         post-build checks, zip, landing build, icons, demo-video recorder
 └── .github/                         CI and Pages deploy workflows, issue templates
 ```
 

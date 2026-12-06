@@ -14,3 +14,7 @@ site/
 !.env.example
 *.pem
 *.key
+
+# demo video is distributed separately, not in the repo
+*.mp4
+*.webm

@@ -18,7 +18,7 @@
 | 12 | Interface polished | ✅ (headless review) | screenshots in `launch/screenshots`; needs a human pass on real hardware |
 | 13 | Core workflows pass tests | ✅ | 95 unit, 31/31 e2e |
 | 14 | Permissions documented | ✅ | docs/PERMISSIONS.md, Settings page |
-| 15 | README and launch assets | ✅ | README, landing page + live demo, screenshots, 21 s video, privacy policy draft, issue templates |
+| 15 | README and launch assets | ✅ | README, landing page + live demo, screenshots, 21 s demo video (kept out of the repo; recorded with `scripts/record_video.py`), privacy policy draft, issue templates |
 
 ## Complete
 
