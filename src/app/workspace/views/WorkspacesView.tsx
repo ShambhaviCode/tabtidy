@@ -182,14 +182,17 @@ export function WorkspacesView({ header }: { header: (actions: React.ReactNode) 
                   className={`group/card relative pt-[14px] transition-[opacity,transform] duration-200 ${dragId === w.id ? 'scale-[0.98] opacity-40' : ''} ${overId === w.id && dragId !== w.id ? 'translate-y-1' : ''}`}
                 >
                   {/* folder tab carrying the accent */}
-                  <span className="tab-shape absolute top-0 left-5 h-[18px] w-[92px]" style={{ background: accent.fill }} aria-hidden />
-                  <article className={`relative flex h-full flex-col rounded-[20px] border bg-surface shadow-card transition-shadow hover:shadow-pop ${overId === w.id && dragId !== w.id ? 'border-cobalt' : 'border-line'}`} style={{ borderTop: `3px solid ${accent.fill}` }}>
+                  <span className="tab-shape absolute top-0 left-5 h-[18px] w-[110px]" style={{ background: accent.fill }} aria-hidden />
+                  <article
+                    className={`relative flex h-full flex-col rounded-[20px] rounded-tl-[6px] shadow-card transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-pop ${overId === w.id && dragId !== w.id ? 'ring-2 ring-cobalt' : ''}`}
+                    style={{ background: accent.fill, color: accent.ink }}
+                  >
                     <div className="flex items-start gap-2 px-5 pt-4">
                       <button
                         type="button"
                         data-ws-handle
                         aria-label={`Reorder ${w.name}. Use Alt plus arrow keys.`}
-                        className="-ml-2 mt-1 cursor-grab rounded-[6px] p-0.5 text-faint opacity-0 group-hover/card:opacity-100 focus-visible:opacity-100 active:cursor-grabbing"
+                        className="-ml-2 mt-2 cursor-grab rounded-[6px] p-0.5 opacity-0 group-hover/card:opacity-100 focus-visible:opacity-100 active:cursor-grabbing"
                         onKeyDown={(e) => {
                           if (e.altKey && (e.key === 'ArrowLeft' || e.key === 'ArrowUp')) {
                             e.preventDefault();
@@ -203,21 +206,21 @@ export function WorkspacesView({ header }: { header: (actions: React.ReactNode) 
                         <GripVertical size={15} />
                       </button>
                       <div className="min-w-0 flex-1">
-                        <h2 className="display truncate text-[24px]">{w.name}</h2>
-                        <p className="num mt-1 text-[13px] text-muted">
+                        <h2 className="display-x line-clamp-2 text-[42px] break-words">{w.name}</h2>
+                        <p className="num mt-2 text-[13px] opacity-70">
                           {plural(w.tabs.length, 'tab')}, last opened {timeAgo(w.lastOpenedAt ?? w.createdAt, now)}
                         </p>
                       </div>
-                      <IconButton label={`Actions for ${w.name}`} onClick={(e) => menu.openFromButton(e.currentTarget, cardMenu(w, i))}>
+                      <IconButton label={`Actions for ${w.name}`} className="!text-current hover:!bg-black/10" onClick={(e) => menu.openFromButton(e.currentTarget, cardMenu(w, i))}>
                         <MoreHorizontal size={17} />
                       </IconButton>
                     </div>
                     <div className="mt-4 flex items-center gap-3 px-5">
                       {w.tabs.length ? <FaviconStack urls={w.tabs.map((t) => t.url)} max={6} size={18} /> : <span className="text-[13px] text-faint">No tabs yet</span>}
-                      {isOpen && <span className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-mint px-2 py-0.5 text-[11px] font-semibold text-ink">Open</span>}
+                      {isOpen && <span className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-white/80 px-2 py-0.5 text-[11px] font-semibold text-ink">Open now</span>}
                     </div>
                     {isExpanded && (
-                      <div className="mx-3 mt-3 rounded-[14px] bg-sunken p-1.5 animate-fade">
+                      <div className="mx-3 mt-3 rounded-[14px] bg-surface p-1.5 text-fg animate-fade">
                         {w.tabs.length === 0 && <p className="px-2 py-2 text-[13px] text-muted">Empty. Add tabs from All tabs with the ⋯ menu.</p>}
                         {w.tabs.map((t, k) => (
                           <TabRow
@@ -237,15 +240,15 @@ export function WorkspacesView({ header }: { header: (actions: React.ReactNode) 
                       </div>
                     )}
                     <div className="mt-auto flex items-center gap-2 px-3 pt-4 pb-3">
-                      <Button size="sm" variant={isOpen ? 'secondary' : 'primary'} onClick={() => void open(w)} disabled={busy === w.id || (!w.tabs.length && !isOpen)}>
+                      <Button size="sm" variant="secondary" className="!border-transparent !bg-white !text-ink" onClick={() => void open(w)} disabled={busy === w.id || (!w.tabs.length && !isOpen)}>
                         {busy === w.id ? <Spinner /> : null}
                         {isOpen ? 'Switch to' : 'Open'}
                       </Button>
-                      <Button size="sm" variant="ghost" onClick={() => setExpanded(isExpanded ? null : w.id)} aria-expanded={isExpanded}>
+                      <Button size="sm" variant="ghost" className="!text-current hover:!bg-black/10" onClick={() => setExpanded(isExpanded ? null : w.id)} aria-expanded={isExpanded}>
                         {isExpanded ? 'Hide tabs' : 'Show tabs'}
                         <ChevronDown size={14} className={`transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
                       </Button>
-                      <IconButton label="Change color" className="ml-auto" onClick={(e) => menu.openFromButton(e.currentTarget, ACCENT_IDS.map((a) => ({ label: ACCENT_HEX[a].label, icon: <span className="block h-3 w-3 rounded-full" style={{ background: ACCENT_HEX[a].fill }} />, onSelect: () => void setAccent(w, a), disabled: w.accent === a })))}>
+                      <IconButton label="Change color" className="ml-auto !text-current hover:!bg-black/10" onClick={(e) => menu.openFromButton(e.currentTarget, ACCENT_IDS.map((a) => ({ label: ACCENT_HEX[a].label, icon: <span className="block h-3 w-3 rounded-full" style={{ background: ACCENT_HEX[a].fill }} />, onSelect: () => void setAccent(w, a), disabled: w.accent === a })))}>
                         <Palette size={15} />
                       </IconButton>
                     </div>

@@ -83,7 +83,7 @@ export function PopupApp() {
     const started = performance.now();
     const report = await org.tidyNow(data.settings.organizeScope, data.settings.collapseAfterTidy);
     // Let the chips finish landing before the success state replaces them.
-    const wait = Math.max(0, 900 - (performance.now() - started));
+    const wait = Math.max(0, 1500 - (performance.now() - started));
     await new Promise((r) => setTimeout(r, wait));
     setTidyAnim(false);
     if (!report) toast({ tone: 'error', message: 'Couldn’t group your tabs. Nothing was changed.' });
@@ -139,7 +139,7 @@ export function PopupApp() {
 
         {snapshot.status === 'ready' && view === 'home' && (
           <>
-            {org.state.phase === 'done' && org.state.report ? (
+            {org.state.phase === 'done' && org.state.report && !tidyAnim ? (
               <SuccessCard
                 moved={org.state.report.tabsMoved}
                 groups={org.state.report.groupsCreated + org.state.report.groupsReused}
@@ -152,17 +152,27 @@ export function PopupApp() {
             ) : chips.length === 0 ? (
               <EmptyCard />
             ) : (
-              <section className="relative overflow-hidden rounded-[22px] border border-line bg-surface p-4 shadow-card" aria-label="Tidy">
-                <TabConfetti chips={chips} tidy={tidyAnim} width={318} height={84} />
+              <section className="ink-block relative overflow-hidden rounded-[22px] p-4 pt-3" aria-label="Tidy">
+                <div className="flex items-end justify-between gap-3">
+                  <span className="display-x num text-[92px]">{loose.length}</span>
+                  <span className="kicker pb-2 text-right leading-snug text-[#a29ea8]">
+                    {loose.length === 1 ? 'loose tab' : 'loose tabs'}
+                    <br />
+                    {scopeAll ? 'in all windows' : 'in this window'}
+                  </span>
+                </div>
+                <div className="mt-3">
+                  <TabConfetti chips={chips} tidy={tidyAnim} width={318} />
+                </div>
                 {loose.length >= 4 || tidyAnim ? (
                   <>
-                    <h1 className="display mt-3 text-[27px] text-balance">Your tabs are having a party.</h1>
-                    <p className="mt-1.5 text-[14px] text-muted">Let’s make some sense of them.</p>
+                    <h1 className="display mt-4 text-[34px] text-balance">Your tabs are having a party.</h1>
+                    <p className="mt-2 text-[14px] text-[#cfcbd4]">Let’s make some sense of them.</p>
                   </>
                 ) : (
                   <>
-                    <h1 className="display mt-3 text-[27px] text-balance">Pretty tidy already.</h1>
-                    <p className="mt-1.5 text-[14px] text-muted">{loose.length ? `${plural(loose.length, 'loose tab')} left. Group them anyway, or save this window.` : 'Every tab is in a group. Save this window to come back to it later.'}</p>
+                    <h1 className="display mt-4 text-[34px] text-balance">Pretty tidy already.</h1>
+                    <p className="mt-2 text-[14px] text-[#cfcbd4]">{loose.length ? `${plural(loose.length, 'loose tab')} left. Group them anyway, or save this window.` : 'Every tab is in a group. Save this window to come back to it later.'}</p>
                   </>
                 )}
                 <div className="mt-4 flex gap-2">
@@ -171,6 +181,7 @@ export function PopupApp() {
                   </Button>
                   <Button
                     size="lg"
+                    className="!border-white/25 !bg-transparent !text-[#faf8f3] !shadow-none hover:!bg-white/10"
                     onClick={async () => {
                       setView('preview');
                       await org.buildPreview(data.settings.organizeScope);
@@ -179,7 +190,7 @@ export function PopupApp() {
                     Preview
                   </Button>
                 </div>
-                {org.state.phase === 'error' && <p className="mt-3 text-[13px] text-coral-ink" role="alert">{org.state.error}. Nothing was changed.</p>}
+                {org.state.phase === 'error' && <p className="mt-3 text-[13px] text-coral" role="alert">{org.state.error}. Nothing was changed.</p>}
               </section>
             )}
 
@@ -189,10 +200,10 @@ export function PopupApp() {
                 <span className="flex-1">Search tabs</span>
                 <Kbd>/</Kbd>
               </button>
-              <div className="grid grid-cols-3 gap-2">
-                <QuickTile icon={<Copy size={16} />} label="Duplicates" badge={dupeCount || undefined} onClick={() => setView('duplicates')} />
-                <QuickTile icon={<Save size={16} />} label="Save" onClick={() => setView('save')} />
-                <QuickTile icon={<FolderOpen size={16} />} label="Restore" badge={data.workspaces.length + data.sessions.length || undefined} quietBadge onClick={() => setView('restore')} />
+              <div className="grid grid-cols-3 gap-2 pt-2">
+                <QuickTile tone="#f5ddaa" icon={<Copy size={16} />} label="Duplicates" badge={dupeCount || undefined} onClick={() => setView('duplicates')} />
+                <QuickTile tone="#cde9d5" icon={<Save size={16} />} label="Save" onClick={() => setView('save')} />
+                <QuickTile tone="#dcd5ff" icon={<FolderOpen size={16} />} label="Restore" badge={data.workspaces.length + data.sessions.length || undefined} quietBadge onClick={() => setView('restore')} />
               </div>
             </nav>
 
@@ -242,16 +253,21 @@ function Shell({ children }: { children: React.ReactNode }) {
 }
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
-  return <h2 className="mb-2 px-1 text-[13px] font-semibold text-muted">{children}</h2>;
+  return <h2 className="display mb-2.5 px-0.5 text-[20px]">{children}</h2>;
 }
 
-function QuickTile({ icon, label, onClick, badge, quietBadge }: { icon: React.ReactNode; label: string; onClick: () => void; badge?: number; quietBadge?: boolean }) {
+function QuickTile({ icon, label, onClick, badge, quietBadge, tone }: { icon: React.ReactNode; label: string; onClick: () => void; badge?: number; quietBadge?: boolean; tone: string }) {
   return (
-    <button type="button" onClick={onClick} className="relative flex h-[60px] flex-col items-start justify-between rounded-[12px] border border-line bg-surface p-2.5 text-left shadow-card transition-colors hover:border-line-strong">
-      <span className="text-muted">{icon}</span>
-      <span className="text-[13px] font-medium">{label}</span>
+    <button
+      type="button"
+      onClick={onClick}
+      className="tab-tile relative flex h-[68px] flex-col items-start justify-between rounded-[12px] p-2.5 pt-3 text-left text-ink transition-transform duration-150 hover:-translate-y-0.5"
+      style={{ background: tone }}
+    >
+      <span className="opacity-70">{icon}</span>
+      <span className="display text-[16px]">{label}</span>
       {badge !== undefined && (
-        <span className={`num absolute top-2 right-2 rounded-full px-1.5 text-[11px] font-semibold ${quietBadge ? 'bg-sunken text-muted' : 'bg-coral text-white'}`}>{badge}</span>
+        <span className={`num absolute top-2 right-2 rounded-full px-1.5 text-[11px] font-semibold ${quietBadge ? 'bg-white/60 text-ink' : 'bg-coral text-white'}`}>{badge}</span>
       )}
     </button>
   );
@@ -318,26 +334,26 @@ function EmptyCard() {
 function SuccessCard({ moved, groups, failed, canUndo, onUndo, onDone, onWorkspace }: { moved: number; groups: number; failed: number; canUndo: boolean; onUndo: () => void; onDone: () => void; onWorkspace: () => void }) {
   const nothing = moved === 0;
   return (
-    <section className="relative overflow-hidden rounded-[22px] border border-line bg-surface p-5 shadow-card" aria-live="polite">
+    <section className="relative overflow-hidden rounded-[22px] bg-mint p-5 text-ink" aria-live="polite">
       <div className="absolute top-4 right-4 animate-stamp">
-        <span className="display inline-block rotate-[-4deg] rounded-[10px] border-2 border-coral px-2.5 py-1 text-[15px] text-coral-ink">{nothing ? 'Already tidy' : 'Tidied'}</span>
+        <span className="display inline-block rotate-[-6deg] rounded-[10px] border-[2.5px] border-coral bg-white/50 px-2.5 py-1 text-[18px] text-[#c8402c]">{nothing ? 'Already tidy' : 'Tidied'}</span>
       </div>
-      <p className="num display text-[44px] leading-none">{moved}</p>
-      <h1 className="mt-2 text-[15px] font-semibold">{nothing ? 'No tabs needed moving' : `${moved === 1 ? 'tab' : 'tabs'} now live in ${plural(groups, 'group')}`}</h1>
-      <p className="mt-1 text-[13px] text-muted">
+      <p className="display-x num text-[104px]">{moved}</p>
+      <h1 className="display mt-2 text-[22px]">{nothing ? 'No tabs needed moving' : `${moved === 1 ? 'tab' : 'tabs'} now live in ${plural(groups, 'group')}`}</h1>
+      <p className="mt-1.5 text-[13px] text-ink/70">
         {nothing ? 'Everything is already in the right group.' : 'Look at your tab strip. Nothing was closed.'}
         {failed > 0 && ` ${plural(failed, 'tab')} couldn’t be moved (closed or moved while tidying).`}
       </p>
       <div className="mt-4 flex flex-wrap gap-2">
         {canUndo && (
-          <Button onClick={onUndo} icon={<RotateCcw size={15} />}>
+          <Button size="sm" onClick={onUndo} icon={<RotateCcw size={14} />}>
             Undo
           </Button>
         )}
-        <Button variant="ghost" onClick={onWorkspace}>
+        <Button size="sm" variant="ghost" className="!text-ink hover:!bg-white/40" onClick={onWorkspace}>
           Open workspace
         </Button>
-        <Button variant="ghost" className="ml-auto" onClick={onDone}>
+        <Button size="sm" variant="ghost" className="ml-auto !text-ink hover:!bg-white/40" onClick={onDone}>
           Done
         </Button>
       </div>

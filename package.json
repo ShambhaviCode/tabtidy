@@ -2,7 +2,7 @@
   "name": "tabtidy",
   "private": true,
   "version": "0.1.0",
-  "description": "TabTidy \u2014 less chaos, more clarity. Intelligent, private browser tab and workspace management.",
+  "description": "TabTidy — less chaos, more clarity. Intelligent, private browser tab and workspace management.",
   "type": "module",
   "license": "UNLICENSED",
   "scripts": {
@@ -17,6 +17,7 @@
     "e2e": "python3 tests/e2e/run_e2e.py"
   },
   "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.0",
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",
     "@fontsource-variable/geist": "^5.3.0",
     "lucide-react": "^1.88.0",

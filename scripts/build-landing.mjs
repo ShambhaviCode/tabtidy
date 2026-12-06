@@ -10,5 +10,5 @@ for (const f of ['demo.html', 'popup.html', 'workspace.html', 'assets', 'icons']
 cpSync(`${root}public/icons/icon-128.png`, `${root}site/icon-128.png`);
 mkdirSync(`${root}site/fonts`, { recursive: true });
 cpSync(`${root}node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2`, `${root}site/fonts/geist-latin-wght-normal.woff2`);
-cpSync(`${root}node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2`, `${root}site/fonts/bricolage-grotesque-latin-wght-normal.woff2`);
+cpSync(`${root}node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2`, `${root}site/fonts/archivo-latin-standard-normal.woff2`);
 console.log('site/ ready');

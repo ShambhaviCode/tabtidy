@@ -62,14 +62,13 @@ export function OrganizePreview({
             style={{ animationDelay: `${gi * 40}ms` }}
             aria-label={`${g.title}, ${plural(g.tabs.length, 'tab')}`}
           >
-            <header className="flex items-center gap-2.5 py-2.5 pr-2 pl-3">
+            <header className="flex items-center gap-2.5 rounded-t-[15px] py-2 pr-2 pl-3 text-white" style={{ background: hex }}>
               <Checkbox checked={!off} onChange={() => onToggleGroup(g.key)} label={`Include ${g.title}`} />
               <button type="button" onClick={() => setOpenGroup(expanded && openGroup !== '__all__' ? null : g.key)} aria-expanded={expanded} className="flex min-w-0 flex-1 items-center gap-2 text-left">
-                <span className="tab-shape h-3.5 w-6 shrink-0" style={{ background: hex }} aria-hidden />
-                <span className="truncate text-[14px] font-semibold">{g.title}</span>
-                {g.reuseGroupId !== undefined && <span className="rounded-full bg-sunken px-1.5 py-0.5 text-[11px] text-muted">existing group</span>}
-                <span className="num ml-auto text-[12px] text-muted">{off ? 'skipped' : included === g.tabs.length ? plural(included, 'tab') : `${included} of ${g.tabs.length}`}</span>
-                <ChevronRight size={14} className={`shrink-0 text-faint transition-transform ${expanded ? 'rotate-90' : ''}`} />
+                <span className="display truncate text-[19px]">{g.title}</span>
+                {g.reuseGroupId !== undefined && <span className="rounded-full bg-white/25 px-1.5 py-0.5 text-[11px]">existing group</span>}
+                <span className="num ml-auto text-[12px] opacity-85">{off ? 'skipped' : included === g.tabs.length ? plural(included, 'tab') : `${included} of ${g.tabs.length}`}</span>
+                <ChevronRight size={14} className={`shrink-0 opacity-80 transition-transform ${expanded ? 'rotate-90' : ''}`} />
               </button>
             </header>
             {expanded && (

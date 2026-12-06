@@ -231,7 +231,13 @@ function TabStrip({
   const iconOnly = per < 76;
   // Keep the active tab in view; show the start of the strip when groups appear.
   useEffect(() => {
-    stripRef.current?.querySelector('[data-active="true"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    // Scroll only the strip: scrollIntoView would also scroll a page that embeds this demo.
+    const strip = stripRef.current;
+    const el = strip?.querySelector<HTMLElement>('[data-active="true"]');
+    if (strip && el) {
+      const left = el.offsetLeft - strip.offsetLeft;
+      if (left < strip.scrollLeft || left + el.offsetWidth > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = Math.max(0, left - 40);
+    }
   }, [activeId]);
   useEffect(() => {
     stripRef.current?.scrollTo({ left: 0, behavior: 'smooth' });

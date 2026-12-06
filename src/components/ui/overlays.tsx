@@ -31,7 +31,7 @@ export function Dialog({ open, onClose, title, description, children, footer, wi
       {open && (
         <div className="p-5">
           <div className="flex items-start justify-between gap-4">
-            <h2 id="tt-dialog-title" className="display text-[22px]">
+            <h2 id="tt-dialog-title" className="display text-[30px]">
               {title}
             </h2>
             <IconButton label="Close" size="sm" onClick={onClose} className="-mt-1 -mr-1">

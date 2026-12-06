@@ -54,7 +54,13 @@ export function CommandPalette({ onClose, variant = 'overlay' }: { onClose: () =
 
   useEffect(() => setActive(0), [query]);
   useEffect(() => {
-    listRef.current?.querySelector(`[data-index="${active}"]`)?.scrollIntoView({ block: 'nearest' });
+    // Scroll only the list (scrollIntoView would also scroll an embedding page).
+    const list = listRef.current;
+    const el = list?.querySelector<HTMLElement>(`[data-index="${active}"]`);
+    if (list && el) {
+      if (el.offsetTop < list.scrollTop) list.scrollTop = el.offsetTop - 6;
+      else if (el.offsetTop + el.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = el.offsetTop + el.offsetHeight - list.clientHeight + 6;
+    }
   }, [active]);
   useEffect(() => {
     inputRef.current?.focus();

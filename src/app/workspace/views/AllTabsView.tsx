@@ -8,7 +8,7 @@ import type { DuplicateCluster } from '@/features/duplicates/duplicates';
 import { approvedCount, useOrganize } from '@/features/organize/useOrganize';
 import { Button, IconButton, Spinner } from '@/components/ui/primitives';
 import { Dialog, useDialogs, useMenu, useToast, type MenuItem } from '@/components/ui/overlays';
-import { GROUP_HEX, tint } from '@/components/ui/tokens';
+import { GROUP_HEX } from '@/components/ui/tokens';
 import { CategoryBadge, TabRow } from '@/components/TabBits';
 import { OrganizePreview } from '@/components/OrganizePreview';
 import { DuplicatesPanel } from '@/components/DuplicatesPanel';
@@ -152,11 +152,11 @@ export function AllTabsView({ header, tidyRequest, duplicates, duplicateCount }:
           return (
             <section key={w.id} className="mb-10" aria-label={`Window ${wi + 1}`}>
               <div className="mb-3 flex items-center gap-3">
-                <h2 className="text-[15px] font-semibold">
+                <h2 className="display text-[26px]">
                   {w.id === snapshot.currentWindowId ? 'This window' : `Window ${wi + 1}`}
-                  <span className="num ml-2 font-normal text-muted">{plural(w.tabs.length, 'tab')}</span>
+                  <span className="num ml-2 font-sans text-[14px] font-normal tracking-normal text-muted">{plural(w.tabs.length, 'tab')}</span>
                 </h2>
-                <div className="h-px flex-1 bg-line" />
+                <div className="h-0.5 flex-1 bg-fg" />
                 <IconButton label="Window actions" onClick={(e) => menu.openFromButton(e.currentTarget, [
                   { label: 'Save as workspace', icon: <LayoutGrid size={14} />, onSelect: () => void saveWindow(w.id) },
                   { label: 'Switch to window', icon: <ExternalLink size={14} />, onSelect: () => void env.browser.focusWindow(w.id) },
@@ -183,16 +183,15 @@ export function AllTabsView({ header, tidyRequest, duplicates, duplicateCount }:
                               return n;
                             })
                           }
-                          className="flex w-full items-center gap-2.5 rounded-t-[18px] px-4 py-2.5 text-left"
-                          style={{ background: tint(hex!, 10) }}
+                          className={`flex w-full items-center gap-3 px-4 py-2 text-left text-white ${isCollapsed ? 'rounded-[18px]' : 'rounded-t-[18px]'}`}
+                          style={{ background: hex }}
                         >
-                          <ChevronRight size={14} className={`text-muted transition-transform ${isCollapsed ? '' : 'rotate-90'}`} />
-                          <span className="tab-shape h-3.5 w-6" style={{ background: hex }} aria-hidden />
-                          <span className="text-[14px] font-semibold">{b.group.title || 'Untitled group'}</span>
-                          <span className="num text-[12px] text-muted">{b.tabs.length}</span>
+                          <ChevronRight size={15} className={`opacity-80 transition-transform ${isCollapsed ? '' : 'rotate-90'}`} />
+                          <span className="display text-[22px]">{b.group.title || 'Untitled group'}</span>
+                          <span className="display-x num ml-auto text-[30px] opacity-90">{b.tabs.length}</span>
                         </button>
                       ) : (
-                        <div className="px-4 pt-2.5 pb-1 text-[12px] font-medium text-faint">{b.tabs.every((t) => t.pinned) ? 'Pinned' : 'Not in a group'}</div>
+                        <div className="kicker px-4 pt-3 pb-1 text-faint">{b.tabs.every((t) => t.pinned) ? 'Pinned' : 'Not in a group'}</div>
                       )}
                       {!isCollapsed && (
                         <div className="grid grid-cols-2 gap-x-2 px-2 py-1.5 max-lg:grid-cols-1">

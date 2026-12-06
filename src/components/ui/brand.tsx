@@ -22,7 +22,7 @@ export function Logo({ compact = false }: { compact?: boolean }) {
   return (
     <span className="inline-flex items-center gap-2">
       <LogoMark size={compact ? 24 : 28} />
-      <span className="display text-[19px] tracking-[-0.03em]" style={{ fontVariationSettings: "'wdth' 88, 'opsz' 24" }}>
+      <span className="display text-[21px]" style={{ fontStretch: '86%' }}>
         TabTidy
       </span>
     </span>

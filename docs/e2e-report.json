@@ -2,7 +2,7 @@
   "passed": 31,
   "failed": 0,
   "timings": {
-    "popup_ready_ms": 104
+    "popup_ready_ms": 106
   },
   "results": [
     {
@@ -148,7 +148,7 @@
     {
       "check": "after a browser restart, previous tabs are kept as a session",
       "ok": true,
-      "detail": "Before restart, Dec 6, 8:50 AM"
+      "detail": "Before restart, Dec 6, 9:29 AM"
     },
     {
       "check": "workspaces persist across restart",

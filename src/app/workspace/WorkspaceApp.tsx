@@ -91,8 +91,8 @@ export function WorkspaceApp({ embedded = false }: { embedded?: boolean } = {}) 
           <Kbd>{/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl K'}</Kbd>
         </button>
         <nav className="mt-5 space-y-0.5" aria-label="Sections">
-          {NAV.map((n) => (
-            <NavItem key={n.id} active={route === n.id} onClick={() => setRoute(n.id)} icon={<n.icon size={17} />} label={n.label} count={counts[n.id]} />
+          {NAV.map((n, i) => (
+            <NavItem key={n.id} index={i + 1} active={route === n.id} onClick={() => setRoute(n.id)} icon={<n.icon size={17} />} label={n.label} count={counts[n.id]} />
           ))}
         </nav>
         <div className="mt-auto space-y-0.5">
@@ -146,7 +146,7 @@ export function WorkspaceApp({ embedded = false }: { embedded?: boolean } = {}) 
   );
 }
 
-function NavItem({ active, onClick, icon, label, count }: { active: boolean; onClick: () => void; icon: React.ReactNode; label: string; count?: number }) {
+function NavItem({ active, onClick, icon, label, count, index }: { active: boolean; onClick: () => void; icon: React.ReactNode; label: string; count?: number; index?: number }) {
   return (
     <button
       type="button"
@@ -154,19 +154,23 @@ function NavItem({ active, onClick, icon, label, count }: { active: boolean; onC
       aria-current={active ? 'page' : undefined}
       className={`flex h-9 w-full items-center gap-2.5 rounded-[10px] px-2.5 text-[14px] transition-colors ${active ? 'bg-surface font-semibold text-fg shadow-card' : 'text-muted hover:bg-sunken hover:text-fg'}`}
     >
-      <span className={active ? 'text-coral-ink' : ''}>{icon}</span>
+      {index !== undefined ? <span className={`kicker w-5 text-left ${active ? 'text-coral-ink' : 'text-faint'}`}>{String(index).padStart(2, '0')}</span> : <span className={active ? 'text-coral-ink' : ''}>{icon}</span>}
       <span className="flex-1 text-left">{label}</span>
       {count !== undefined && count > 0 && <span className="num text-[12px] font-normal text-faint">{count}</span>}
     </button>
   );
 }
 
+const SECTION_NO: Record<string, string> = { 'All tabs': '01', Workspaces: '02', 'Saved sessions': '03', 'Recently closed': '04', Favorites: '05', Settings: '06' };
+
 export function PageHeader({ title, meta, actions }: { title: string; meta?: React.ReactNode; actions?: React.ReactNode }) {
+  const no = SECTION_NO[title];
   return (
-    <header className="mb-7 flex flex-wrap items-end gap-4">
+    <header className="relative mb-9 flex flex-wrap items-end gap-x-6 gap-y-4 border-b-2 border-fg pb-5">
       <div className="min-w-0 flex-1">
-        <h1 className="display text-[44px] max-md:text-[34px]">{title}</h1>
-        {meta && <p className="mt-2 text-[14px] text-muted">{meta}</p>}
+        {no && <span className="kicker block text-coral-ink">{no}</span>}
+        <h1 className="display-x mt-1 text-[clamp(56px,8vw,104px)]">{title}</h1>
+        {meta && <p className="mt-3 max-w-[560px] text-[14px] text-muted">{meta}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </header>

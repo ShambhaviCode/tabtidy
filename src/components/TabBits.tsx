@@ -87,20 +87,21 @@ export function CollectionList({ collections, onActivateTab, onActivateCollectio
       {collections.map((c) => {
         const expanded = open === c.key;
         return (
-          <li key={c.key} className="rounded-[14px] border border-line bg-surface shadow-card">
+          <li key={c.key} className="overflow-hidden rounded-[14px] border border-line bg-surface shadow-card">
             <div className="flex items-center">
               <button
                 type="button"
                 aria-expanded={expanded}
                 onClick={() => setOpen(expanded ? null : c.key)}
-                className="flex min-w-0 flex-1 items-center gap-2.5 rounded-[14px] py-2.5 pr-2 pl-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
+                className="flex min-w-0 flex-1 items-stretch gap-3 rounded-[14px] text-left outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
               >
-                <ChevronRight size={14} className={`shrink-0 text-faint transition-transform duration-200 ${expanded ? 'rotate-90' : ''}`} />
-                <span className="tab-shape h-3 w-5 shrink-0" style={{ background: c.color }} aria-hidden />
-                <span className="min-w-0 flex-1 truncate text-[14px] font-semibold">{c.title}</span>
-                <span className="num text-[12px] text-muted">{c.tabs.length}</span>
-                <span className="ml-1">
+                <span className="display-x flex w-11 shrink-0 items-center justify-center rounded-l-[13px] text-[24px] text-white" style={{ background: c.color }}>
+                  {c.tabs.length}
+                </span>
+                <span className="flex min-w-0 flex-1 items-center gap-2 py-2.5">
+                  <span className="display min-w-0 flex-1 truncate text-[17px]">{c.title}</span>
                   <FaviconStack urls={c.tabs.map((t) => t.url)} max={4} size={14} />
+                  <ChevronRight size={14} className={`shrink-0 text-faint transition-transform duration-200 ${expanded ? 'rotate-90' : ''}`} />
                 </span>
               </button>
               {onActivateCollection && (
@@ -140,13 +141,14 @@ export function suggestCollections(tabs: TabInfo[], classifications: Map<number,
 }
 
 // ---------------------------------------------------------------------------
-// Tab confetti: the hero illustration, made from the user's actual tabs.
-// Each chip is one open tab, coloured by its predicted category. When tidied,
-// the chips fly into neat stacks, one per collection.
+// Tab strip art: the hero illustration, made from the user's actual tabs.
+// Each chip is one open tab, in its real order and coloured by its predicted
+// category: a jumble. When tidied, the chips slide into clusters, one per
+// collection, so the picture is also the progress feedback.
 // ---------------------------------------------------------------------------
 
 function seeded(n: number) {
-  let x = (n * 2654435761) >>> 0;
+  let x = (n * 2654435761) >>> 0 || 1;
   return () => {
     x ^= x << 13;
     x ^= x >>> 17;
@@ -155,37 +157,49 @@ function seeded(n: number) {
   };
 }
 
-export function TabConfetti({ chips, tidy, width = 340, height = 92 }: { chips: { id: number; category: CategoryId }[]; tidy: boolean; width?: number; height?: number }) {
-  const shown = chips.slice(0, 36);
+const CHIP_W = 26;
+const CHIP_H = 14;
+const GAP = 3;
+
+export function TabConfetti({ chips, tidy, width = 320 }: { chips: { id: number; category: CategoryId }[]; tidy: boolean; width?: number; height?: number }) {
+  const shown = chips.slice(0, 40);
+  const perRow = Math.max(1, Math.floor((width + GAP) / (CHIP_W + GAP)));
   const layout = useMemo(() => {
-    const cats = [...new Set(shown.map((c) => c.category))].sort((a, b) => (a === 'other' ? 1 : b === 'other' ? -1 : 0));
-    const colW = width / Math.max(cats.length, 1);
-    const counters = new Map<CategoryId, number>();
-    return shown.map((c) => {
-      const r = seeded(c.id);
-      const pile = { x: r() * (width - 30), y: 6 + r() * (height - 26), rot: (r() - 0.5) * 70 };
-      const col = cats.indexOf(c.category);
-      const k = counters.get(c.category) ?? 0;
-      counters.set(c.category, k + 1);
-      const tidyPos = { x: col * colW + colW / 2 - 15, y: height - 22 - Math.min(k, 10) * 6, rot: 0 };
-      return { ...c, pile, tidyPos };
+    const order = [...new Set(shown.map((c) => c.category))].sort((a, b) => (a === 'other' ? 1 : b === 'other' ? -1 : 0));
+    const sorted = [...shown].sort((a, b) => order.indexOf(a.category) - order.indexOf(b.category));
+    // tidy: clusters separated by one empty slot
+    const slots = new Map<number, number>();
+    let slot = 0;
+    let prev: CategoryId | null = null;
+    for (const c of sorted) {
+      if (prev && c.category !== prev) slot++;
+      slots.set(c.id, slot++);
+      prev = c.category;
+    }
+    return shown.map((c, i) => {
+      const r = seeded(c.id + 7);
+      const pile = { x: (i % perRow) * (CHIP_W + GAP) + (r() - 0.5) * 6, y: Math.floor(i / perRow) * (CHIP_H + 6) + (r() - 0.5) * 6, rot: (r() - 0.5) * 22 };
+      const s2 = slots.get(c.id)!;
+      const neat = { x: (s2 % perRow) * (CHIP_W + GAP), y: Math.floor(s2 / perRow) * (CHIP_H + 6), rot: 0 };
+      return { ...c, pile, neat };
     });
-  }, [shown, width, height]);
+  }, [shown, perRow]);
+  const rows = Math.max(...layout.map((c) => Math.max(c.pile.y, c.neat.y)), 0) + CHIP_H + 6;
 
   return (
-    <div className="relative" style={{ width, height }} aria-hidden>
+    <div className="relative" style={{ width, height: rows }} aria-hidden>
       {layout.map((c, i) => {
-        const p = tidy ? c.tidyPos : c.pile;
+        const p = tidy ? c.neat : c.pile;
         return (
           <span
             key={c.id}
-            className="tab-shape absolute top-0 left-0 h-4 w-[30px]"
+            className="tab-shape absolute top-0 left-0"
             style={{
+              width: CHIP_W,
+              height: CHIP_H,
               background: categoryHex(c.category),
               transform: `translate(${p.x}px, ${p.y}px) rotate(${p.rot}deg)`,
-              transition: `transform 760ms var(--tt-spring) ${tidy ? i * 14 : 0}ms`,
-              boxShadow: '0 1px 0 rgb(0 0 0 / 0.08)',
-              zIndex: tidy ? 100 - Math.round(p.y) : i,
+              transition: `transform 820ms var(--tt-spring) ${tidy ? i * 16 : 0}ms`,
             }}
           />
         );

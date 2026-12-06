@@ -28,7 +28,7 @@ The search target (under 100 ms on a representative dataset) is met with a wide 
 
 ## Bundle
 
-Production build: about 585 KB on disk including fonts (Geist and Bricolage Grotesque, variable woff2, all subsets). The popup's JavaScript is split so the shared React/runtime chunk is cached; the service worker is 1.8 KB plus shared chunks.
+Production build: about 745 KB on disk including fonts (Geist and Archivo, variable woff2, all subsets; the browser loads only the subsets a page uses). The popup's JavaScript is split so the shared React/runtime chunk is cached; the service worker is 1.8 KB plus shared chunks.
 
 ## Design choices that keep it fast
 
