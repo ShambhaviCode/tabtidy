@@ -1,6 +1,6 @@
-# TabTidy privacy policy (draft)
+# TabTidy privacy policy
 
-_Draft for review before publishing. Last updated: December 6, 2026. This draft is not legal advice; have it reviewed before you rely on it._
+_Last updated December 6, 2026. The published copy is at https://shambhavicode.github.io/tabtidy/privacy.html._
 
 ## The short version
 
@@ -12,7 +12,7 @@ TabTidy works entirely on your computer. It doesn't send your tabs, browsing dat
 - Your **recently closed** tabs and windows, only when you open the Recently closed page.
 - Site icons from your browser's own icon cache.
 
-TabTidy doesn't read the content of web pages, your browsing history, bookmarks, passwords, cookies or form data. It ignores private (incognito) windows: they are never organized or saved.
+The Chrome Web Store calls tab titles and addresses "web history", so that is what TabTidy's store listing discloses. TabTidy doesn't read the content of web pages, Chrome's History page, bookmarks, passwords, cookies or form data. It leaves tabs in private (incognito) windows alone: they are never grouped or saved.
 
 ## What TabTidy stores
 
@@ -26,6 +26,10 @@ Saved in your browser's local extension storage, on your computer only:
 ## What TabTidy sends
 
 Nothing. TabTidy makes no network requests. Exporting a backup creates a file on your computer; what you do with it is up to you.
+
+## How your data is used
+
+Only to provide TabTidy's own features on your computer. It is not sold, not shared with anyone, not used for advertising, and not used to decide creditworthiness or for lending.
 
 ## Your control
 

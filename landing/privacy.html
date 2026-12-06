@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Privacy policy · TabTidy</title>
+<meta name="description" content="TabTidy works entirely on your computer. It makes no network requests and sends your tabs to no one." />
+<link rel="icon" href="icon-128.png" />
+<style>
+@font-face { font-family: 'Archivo Variable'; font-style: normal; font-display: swap; font-weight: 100 900; font-stretch: 62% 125%; src: url(fonts/archivo-latin-standard-normal.woff2) format('woff2-variations'); }
+@font-face { font-family: 'Geist Variable'; font-style: normal; font-display: swap; font-weight: 100 900; src: url(fonts/geist-latin-wght-normal.woff2) format('woff2'); }
+:root { --paper: #faf8f3; --ink: #24232b; --muted: #6a6670; --line: #d9d5cc; --cobalt: #526bff; color-scheme: light; }
+* { box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: 6px; }
+main { max-width: 720px; margin: 0 auto; padding: 48px 22px 80px; }
+.top { display: flex; align-items: center; gap: 12px; font: 900 26px/1 'Archivo Variable', sans-serif; font-stretch: 80%; letter-spacing: -.02em; text-decoration: none; }
+.top img { width: 36px; height: 36px; border-radius: 8px; }
+h1 { font: 900 clamp(56px, 11vw, 104px)/.86 'Archivo Variable', sans-serif; font-stretch: 62%; letter-spacing: -.03em; margin: 48px 0 12px; }
+h2 { font: 800 30px/1.05 'Archivo Variable', sans-serif; font-stretch: 76%; letter-spacing: -.015em; margin: 44px 0 10px; padding-top: 18px; border-top: 2px solid var(--ink); }
+.meta { color: var(--muted); margin: 0 0 28px; }
+.lead { font-size: 21px; line-height: 1.5; }
+ul { padding-left: 1.2em; }
+li { margin: 6px 0; }
+footer { margin-top: 56px; color: var(--muted); font-size: 15px; }
+</style>
+</head>
+<body>
+<main>
+  <a class="top" href="./"><img src="icon-128.png" alt="" />TabTidy</a>
+  <h1>Privacy policy</h1>
+  <p class="meta">Applies to the TabTidy extension for Chrome. Last updated December 6, 2026.</p>
+
+  <p class="lead">TabTidy works entirely on your computer. It doesn’t send your tabs, your browsing data or anything else to us or to anyone. There is no account, no analytics and no advertising.</p>
+
+  <h2>What TabTidy reads</h2>
+  <ul>
+    <li>The titles and addresses (URLs) of your open tabs, and their windows, positions, pinned state and tab groups, so it can group, search, find duplicates and save them.</li>
+    <li>Your recently closed tabs and windows, when you open the Recently closed page.</li>
+    <li>Site icons, from your browser’s own icon cache.</li>
+  </ul>
+  <p>The Chrome Web Store calls tab titles and addresses “web history”, so that is what TabTidy’s store listing discloses. TabTidy doesn’t read the content of web pages, Chrome’s History page, bookmarks, passwords, cookies or form data. It leaves tabs in private (incognito) windows alone: they are never grouped or saved.</p>
+
+  <h2>What TabTidy stores</h2>
+  <p>Everything below is kept in the extension’s local storage in your browser, on your computer only:</p>
+  <ul>
+    <li>Workspaces and sessions you save: tab titles, addresses, pinned state, group names and colors.</li>
+    <li>An automatic snapshot of your open windows, and up to 10 “before restart” sessions, so you can get your tabs back after Chrome restarts or crashes. You can turn this off in Settings.</li>
+    <li>Your sorting rules, favorites and settings.</li>
+    <li>A short undo history for recent tidies, and a record of any restore in progress.</li>
+  </ul>
+
+  <h2>What TabTidy sends</h2>
+  <p>Nothing. TabTidy makes no network requests. If you download a backup, it is saved as a file on your computer, and what you do with it is up to you.</p>
+
+  <h2>How your data is used</h2>
+  <p>Only to provide TabTidy’s own features on your computer. It is not sold, not shared with anyone, not used for advertising, and not used to decide creditworthiness or for lending.</p>
+
+  <h2>Your control</h2>
+  <ul>
+    <li><strong>Download a backup:</strong> Settings, then Your data, then Download backup.</li>
+    <li><strong>Delete everything:</strong> Settings, then Your data, then Delete all data. Removing the extension from Chrome also deletes its storage.</li>
+    <li><strong>Turn off automatic snapshots:</strong> Settings, then Sessions.</li>
+  </ul>
+
+  <h2>If this changes</h2>
+  <p>If a future version adds an optional feature that sends data off your computer, it will be off by default, it will say exactly what is sent and to whom before you turn it on, and TabTidy will keep working without it. This policy will be updated before any such version is released.</p>
+
+  <h2>Contact</h2>
+  <p>Questions or concerns: open an issue at <a href="https://github.com/ShambhaviCode/tabtidy/issues">github.com/ShambhaviCode/tabtidy/issues</a>.</p>
+
+  <footer><a href="./">Back to TabTidy</a></footer>
+</main>
+</body>
+</html>
