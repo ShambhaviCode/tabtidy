@@ -21,7 +21,8 @@
   }
   * { box-sizing: border-box; }
   html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 var(--sans); }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 var(--sans); overflow-x: clip; }
+  * { min-width: 0; }
   a { color: inherit; }
   :focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; border-radius: 8px; }
   .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
@@ -41,21 +42,18 @@
   .btn.ghost { color: var(--ink); background: transparent; border: 1px solid #d9d5cc; }
   .btn.ghost:hover { background: #fff; }
 
-  /* ---- hero ---- */
-  .hero { display: grid; grid-template-columns: 1fr 420px; gap: 64px; align-items: center; padding: 40px 0 96px; }
-  .hero h1 { font-size: clamp(56px, 8.4vw, 112px); margin: 0; }
-  .hero p.lede { font-size: 21px; color: var(--muted); max-width: 520px; margin: 26px 0 34px; line-height: 1.45; }
+  /* ---- hero: intro row, then the working demo full width ---- */
+  .hero { padding: 28px 0 88px; }
+  .intro { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; align-items: end; }
+  .hero h1 { font-size: clamp(46px, 7vw, 96px); margin: 0; text-wrap: balance; }
+  .hero p.lede { font-size: 19px; color: var(--muted); margin: 0 0 24px; line-height: 1.5; }
   .hero .ctas { display: flex; gap: 10px; flex-wrap: wrap; }
-  .hero .fine { margin-top: 18px; font-size: 13px; color: var(--muted); }
-  .pile { position: relative; height: 90px; margin-top: 54px; max-width: 560px; }
-  .pile span { position: absolute; top: 0; left: 0; width: 46px; height: 22px; transition: transform 900ms cubic-bezier(.34,1.36,.64,1); }
-  .demo { position: relative; }
-  .demo-frame { width: 400px; border-radius: 22px; background: #24232b; padding: 10px; box-shadow: 0 30px 60px -20px rgb(36 35 43/.45); }
-  .demo-bar { display: flex; align-items: center; gap: 6px; padding: 4px 6px 10px; }
-  .demo-bar i { width: 10px; height: 10px; border-radius: 50%; background: #3f3d47; }
-  .demo-bar b { margin-left: auto; font: 500 12px var(--sans); color: #a29ea8; }
-  .demo iframe { display: block; width: 380px; height: 600px; border: 0; border-radius: 14px; background: var(--paper); }
-  .demo .caption { margin-top: 14px; font-size: 13px; color: var(--muted); text-align: center; }
+  .hero .fine { margin-top: 14px; font-size: 13px; color: var(--muted); }
+  .stage { margin-top: 48px; scroll-margin-top: 16px; }
+  .browser { border-radius: 18px; overflow: hidden; border: 1px solid #d9d5cc; background: #fff; box-shadow: 0 40px 80px -36px rgb(36 35 43 / .45), 0 2px 6px rgb(36 35 43 / .06); }
+  .browser iframe { display: block; width: 100%; height: clamp(560px, 80vh, 760px); border: 0; }
+  .stage .caption { margin: 14px 0 0; font-size: 14px; color: var(--muted); max-width: 720px; }
+  .stage .caption b { color: var(--ink); font-weight: 600; }
 
   /* ---- sections ---- */
   section.band { padding: 96px 0; border-top: 1px solid var(--line); }
@@ -91,18 +89,21 @@
   footer { padding: 40px 0 60px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
   footer a { color: var(--muted); }
 
-  @media (max-width: 980px) {
-    .hero { grid-template-columns: 1fr; gap: 48px; }
-    .demo { justify-self: center; }
+  pre.cmd { background: var(--ink); color: var(--paper); border-radius: 14px; padding: 16px 18px; font: 14px/1.6 ui-monospace, Menlo, monospace; overflow-x: auto; max-width: 720px; margin: 28px 0 0; }
+  @media (max-width: 860px) {
+    .intro { grid-template-columns: 1fr; gap: 20px; }
     .three { grid-template-columns: 1fr; gap: 32px; }
   }
-  @media (max-width: 460px) {
-    .demo-frame { width: 100%; }
-    .demo iframe { width: 100%; }
+  @media (max-width: 600px) {
+    .wrap { padding: 0 16px; }
+    .stage { margin-left: -8px; margin-right: -8px; }
+    .browser { border-radius: 14px; }
+    .browser iframe { height: 640px; }
     .perm { grid-template-columns: 1fr; gap: 6px; }
     nav.top .links a:not(:last-child) { display: none; }
+    section.band { padding: 64px 0; }
   }
-  @media (prefers-reduced-motion: reduce) { .pile span { transition: none; } html { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
@@ -120,22 +121,22 @@
   </nav>
 
   <header class="hero">
-    <div>
+    <div class="intro">
       <h1 class="display">Your tabs deserve a better life.</h1>
-      <p class="lede">Turn browser chaos into beautifully organized workspaces. One click groups your tabs by what they’re for, and you see every change before it happens.</p>
-      <div class="ctas">
-        <a class="btn primary" href="#install">Get TabTidy</a>
-        <a class="btn ghost" href="#demo-frame">Try it right here</a>
+      <div>
+        <p class="lede">Turn browser chaos into beautifully organized workspaces. One click sorts your tabs into Chrome tab groups, and you see every change before it happens.</p>
+        <div class="ctas">
+          <a class="btn primary" href="#install">Get TabTidy</a>
+          <a class="btn ghost" href="#demo">Try the live demo</a>
+        </div>
+        <p class="fine">Free, for Chrome. No account. Your tabs never leave your computer.</p>
       </div>
-      <p class="fine">Free, for Chrome and other Chromium browsers. No account. Your tabs never leave your computer.</p>
-      <div class="pile" id="pile" aria-hidden="true"></div>
     </div>
-    <div class="demo">
-      <div class="demo-frame" id="demo-frame">
-        <div class="demo-bar"><i></i><i></i><i></i><b>TabTidy popup</b></div>
-        <iframe src="demo/popup.html" title="Live TabTidy demo with sample tabs" loading="lazy"></iframe>
+    <div class="stage" id="demo">
+      <div class="browser">
+        <iframe src="demo/demo.html" title="Working TabTidy demo inside a sample browser"></iframe>
       </div>
-      <p class="caption">This is the real extension, running on sample tabs. Press Tidy my tabs.</p>
+      <p class="caption"><b>This works.</b> It’s the real TabTidy interface in a sample browser with 38 tabs. Open TabTidy from the toolbar, press Tidy my tabs and watch the tab strip. Undo, search, duplicates, workspaces and sessions all work. Nothing here touches your own browser.</p>
     </div>
   </header>
 </div>
@@ -188,13 +189,17 @@
 <section class="band" id="install">
   <div class="wrap">
     <h2 class="display">Get TabTidy.</h2>
-    <p class="sub">TabTidy is in early release and isn’t on the Chrome Web Store yet. Until then, install it from the release file in a minute:</p>
+    <p class="sub">TabTidy is in early release. It isn’t on the Chrome Web Store yet and there’s no download file yet, so for now you build it from the source code. It takes about a minute with Node.js 20 or newer.</p>
+    <pre class="cmd">git clone https://github.com/ShambhaviCode/tabtidy.git
+cd tabtidy
+npm install
+npm run build</pre>
     <ol class="steps">
-      <li><span>Download <strong>tabtidy-0.1.0.zip</strong> from the <a href="https://github.com/ShambhaviCode/tabtidy/releases">GitHub releases page</a> and unzip it.</span></li>
       <li><span>Open <code>chrome://extensions</code> and switch on <strong>Developer mode</strong> in the top right.</span></li>
-      <li><span>Click <strong>Load unpacked</strong> and choose the unzipped folder. Pin TabTidy from the puzzle-piece menu.</span></li>
+      <li><span>Click <strong>Load unpacked</strong> and choose the <code>dist</code> folder the build created.</span></li>
+      <li><span>Pin TabTidy from the puzzle-piece menu, then click it with a few tabs open and press <strong>Preview</strong>.</span></li>
     </ol>
-    <p class="note">Shortcuts: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> opens TabTidy, <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd> opens the workspace page. Found a problem? <a href="https://github.com/ShambhaviCode/tabtidy/issues/new/choose">Tell us on GitHub</a>.</p>
+    <p class="note">Shortcuts: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> opens TabTidy, <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd> opens the workspace page. Source and issues: <a href="https://github.com/ShambhaviCode/tabtidy">github.com/ShambhaviCode/tabtidy</a>.</p>
   </div>
 </section>
 
@@ -207,34 +212,6 @@
   </footer>
 </div>
 
-<script>
-  // The one orchestrated moment: a pile of tabs settles into tidy stacks.
-  (function () {
-    const pile = document.getElementById('pile');
-    const colors = ['#526bff', '#ff725e', '#3e9e66', '#8467f0', '#d99a1e', '#1f9db3', '#e5609c'];
-    const w = pile.clientWidth, h = 90, n = 28;
-    let seed = 7;
-    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    const chips = [];
-    for (let i = 0; i < n; i++) {
-      const s = document.createElement('span');
-      s.className = 'tab';
-      const c = i % colors.length;
-      s.style.background = colors[c];
-      const x = rnd() * (w - 50), y = rnd() * (h - 26), r = (rnd() - 0.5) * 80;
-      s.style.transform = `translate(${x}px, ${y}px) rotate(${r}deg)`;
-      s.style.transitionDelay = `${i * 22}ms`;
-      pile.appendChild(s);
-      chips.push({ s, c });
-    }
-    const colW = w / colors.length, count = {};
-    const tidy = () => chips.forEach(({ s, c }) => {
-      const k = (count[c] = (count[c] || 0) + 1) - 1;
-      s.style.transform = `translate(${c * colW + colW / 2 - 23}px, ${h - 24 - k * 7}px) rotate(0deg)`;
-    });
-    const io = new IntersectionObserver((e) => { if (e[0].isIntersecting) { setTimeout(tidy, 700); io.disconnect(); } });
-    io.observe(pile);
-  })();
-</script>
+
 </body>
 </html>

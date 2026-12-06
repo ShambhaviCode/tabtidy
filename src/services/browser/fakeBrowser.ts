@@ -366,8 +366,12 @@ export function createFakeBrowser(seed: FakeWindowSeed[] = [], opts: { emitEvent
     faviconUrl() {
       return undefined;
     },
-    async openWorkspacePage() {
-      /* demo: handled by the page itself */
+    async openWorkspacePage(hash) {
+      // Demo only: the mini browser shows the workspace page in place; a standalone page navigates.
+      if (typeof window === 'undefined') return;
+      const w = window as unknown as { __tabtidyDemoShell?: boolean };
+      if (w.__tabtidyDemoShell) window.dispatchEvent(new CustomEvent('tabtidy:open-workspace', { detail: hash ?? '' }));
+      else window.location.href = `workspace.html${hash ? '#' + hash : ''}`;
     },
     subscribe(listener) {
       listeners.add(listener);

@@ -29,7 +29,7 @@ function readRoute(): { route: Route; welcome: boolean } {
   return { route: (known as string[]).includes(h) ? (h as Route) : 'all', welcome: false };
 }
 
-export function WorkspaceApp() {
+export function WorkspaceApp({ embedded = false }: { embedded?: boolean } = {}) {
   const env = getEnv();
   const data = useData();
   useApplyPreferences(data.settings);
@@ -80,8 +80,8 @@ export function WorkspaceApp() {
   };
 
   return (
-    <div className="flex min-h-screen bg-bg text-fg">
-      <aside className="sticky top-0 flex h-screen w-[248px] shrink-0 flex-col border-r border-line px-3 py-5 max-md:hidden">
+    <div className={`flex bg-bg text-fg ${embedded ? 'h-full' : 'min-h-screen'}`}>
+      <aside className={`flex w-[248px] shrink-0 flex-col border-r border-line px-3 py-5 max-md:hidden ${embedded ? 'h-full overflow-y-auto' : 'sticky top-0 h-screen'}`}>
         <div className="px-2">
           <Logo />
         </div>
@@ -105,7 +105,7 @@ export function WorkspaceApp() {
         </div>
       </aside>
 
-      <div className="min-w-0 flex-1">
+      <div className={`min-w-0 flex-1 ${embedded ? 'h-full overflow-y-auto' : ''}`}>
         {/* compact nav for narrow windows */}
         <div className="flex items-center gap-1 overflow-x-auto border-b border-line px-4 py-2 md:hidden">
           {[...NAV, { id: 'settings' as Route, label: 'Settings', icon: SettingsIcon }].map((n) => (

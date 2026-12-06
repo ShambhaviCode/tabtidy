@@ -148,7 +148,7 @@
     {
       "check": "after a browser restart, previous tabs are kept as a session",
       "ok": true,
-      "detail": "Before restart, Dec 6, 2:46 AM"
+      "detail": "Before restart, Dec 6, 8:50 AM"
     },
     {
       "check": "workspaces persist across restart",

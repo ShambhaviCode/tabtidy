@@ -73,8 +73,9 @@ export function PopupApp() {
   }, [view, back]);
 
   const openWorkspacePage = (hash?: string) => {
-    if (env.mode === 'demo') window.location.href = `workspace.html${hash ? '#' + hash : ''}`;
-    else void env.browser.openWorkspacePage(hash).then(() => window.close());
+    void env.browser.openWorkspacePage(hash).then(() => {
+      if (env.mode === 'extension') window.close();
+    });
   };
 
   const tidy = async () => {
@@ -237,7 +238,7 @@ export function PopupApp() {
 }
 
 function Shell({ children }: { children: React.ReactNode }) {
-  return <div className="w-[380px] bg-bg text-fg">{children}</div>;
+  return <div className="w-[380px] max-w-full bg-bg text-fg">{children}</div>;
 }
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
@@ -327,7 +328,7 @@ function SuccessCard({ moved, groups, failed, canUndo, onUndo, onDone, onWorkspa
         {nothing ? 'Everything is already in the right group.' : 'Look at your tab strip. Nothing was closed.'}
         {failed > 0 && ` ${plural(failed, 'tab')} couldn’t be moved (closed or moved while tidying).`}
       </p>
-      <div className="mt-4 flex gap-2">
+      <div className="mt-4 flex flex-wrap gap-2">
         {canUndo && (
           <Button onClick={onUndo} icon={<RotateCcw size={15} />}>
             Undo

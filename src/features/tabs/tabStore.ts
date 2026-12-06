@@ -84,6 +84,13 @@ export class TabStore {
     this.publish();
   }
 
+  /** Point "current window" at another window (used by the demo's mini browser). */
+  setCurrentWindow(windowId: number): void {
+    if (this.currentWindowId === windowId) return;
+    this.currentWindowId = windowId;
+    this.publish();
+  }
+
   /** Compare with the browser and replace our state if it drifted. Returns the number of differences. */
   async reconcile(): Promise<number> {
     const [tabs, groups, windows] = await Promise.all([this.browser.queryTabs(), this.browser.queryGroups(), this.browser.queryWindows()]);

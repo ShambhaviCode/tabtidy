@@ -348,10 +348,10 @@ Full details: [docs/PERMISSIONS.md](docs/PERMISSIONS.md) · [privacy policy draf
 
 ```bash
 npm install
-npm run dev          # Vite dev server: open http://localhost:5173/popup.html or /workspace.html
+npm run dev          # Vite dev server: open http://localhost:5173/demo.html (mini browser), /popup.html or /workspace.html
 ```
 
-Outside the extension, the same UI runs in **demo mode** against an in-memory browser with sample tabs, so you can work on the interface without reloading the extension.
+Outside the extension, the same UI runs in **demo mode** against an in-memory browser with sample tabs. `demo.html` wraps it in a working mini browser with a live tab strip, so you can see groups appear as you tidy. It's what the landing page embeds, and it isn't included in the extension zip.
 
 | Command | What it does |
 |---|---|
@@ -371,12 +371,13 @@ Outside the extension, the same UI runs in **demo mode** against an in-memory br
 
 ```text
 tabtidy/
-├── popup.html · workspace.html      entry pages
+├── popup.html · workspace.html      extension pages (demo.html: landing demo)
 ├── public/
 │   ├── manifest.json                MV3 manifest, permissions, commands, CSP
 │   └── icons/                       16 / 32 / 48 / 128 px icons
 ├── src/
 │   ├── app/
+│   │   ├── demo/                    mini-browser demo (landing page, dev)
 │   │   ├── popup/                   popup UI and its views
 │   │   ├── workspace/               workspace page and views/
 │   │   ├── env.ts                   wires Chrome or demo mode

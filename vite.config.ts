@@ -20,6 +20,8 @@ export default defineConfig({
       input: {
         popup: resolve(import.meta.dirname, 'popup.html'),
         workspace: resolve(import.meta.dirname, 'workspace.html'),
+        // Landing-page / dev demo only; excluded from the extension zip.
+        demo: resolve(import.meta.dirname, 'demo.html'),
         background: resolve(import.meta.dirname, 'src/background/index.ts'),
       },
       output: {
