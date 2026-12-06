@@ -24,10 +24,13 @@
 
 Popup (home, preview, success, empty, loading, error, duplicates, save, restore, search), workspace page (all tabs, workspaces, saved sessions, recently closed, favorites, settings), classification engine with user rules, organize/apply/undo, duplicate detection, command search, workspaces (create, rename, recolor, reorder by drag and keyboard, expand, delete with undo, open/switch, update from window, add tab), sessions (save, rename, delete, restore into new or current window, idempotent, interrupted-resume, restart recovery), theme and reduced motion, export/import/delete data, keyboard shortcuts, context menus, toasts, confirmation dialogs.
 
+## Published
+
+- **Source:** https://github.com/ShambhaviCode/tabtidy (`main`). CI runs tests, build and zip on every push.
+- **Website:** https://shambhavicode.github.io/tabtidy/, deployed by `.github/workflows/pages.yml` on every push to `main`. Checked live on desktop and at phone width: all sections, images and fonts load, the demo tidies and undoes, no console errors, no third-party requests.
+
 ## Incomplete
 
-- **GitHub push:** blocked. The Claude GitHub App isn't installed on `ShambhaviCode/tabtidy`, so pushes from Claude's sessions return 403. All commits are ready locally and in `tabtidy.bundle`.
-- **Landing page hosting:** no hosting project existed. `.github/workflows/pages.yml` deploys `site/` to GitHub Pages once the code is pushed and Pages is set to "GitHub Actions". Until then, the only hosted copy is a private claude.ai page owned by the repo owner.
 - **Manual QA on real hardware:** toolbar popup on Windows and macOS, screen readers, keyboard-only pass, very large real profiles. See the checklist in TESTING.md.
 - **Chrome Web Store:** not submitted (needs the owner's developer account and explicit go-ahead).
 - **License:** not chosen.

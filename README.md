@@ -21,7 +21,8 @@ One click sorts your open tabs into Chrome tab groups. You see the plan first, e
 
 <p>
   <a href="#install"><strong>Install</strong></a> &nbsp;·&nbsp;
-  <a href="#landing-page-and-live-demo"><strong>Landing page and live demo</strong></a> &nbsp;·&nbsp;
+  <a href="https://shambhavicode.github.io/tabtidy/"><strong>Website</strong></a> &nbsp;·&nbsp;
+  <a href="https://shambhavicode.github.io/tabtidy/#try"><strong>Try the live demo</strong></a> &nbsp;·&nbsp;
   <a href="#run-locally"><strong>Run it locally</strong></a>
 </p>
 
@@ -159,9 +160,11 @@ No network requests, no account, no analytics, no cloud AI. Sorting runs on rule
 
 ## 🌐 Landing page and live demo
 
+**Live at https://shambhavicode.github.io/tabtidy/** ([jump to the demo](https://shambhavicode.github.io/tabtidy/#try))
+
 The landing page in [`landing/`](landing/index.html) embeds a **working demo**: TabTidy's real interface inside a sample browser with 38 tabs and a live tab strip. Press Tidy and the strip turns into coloured groups; Undo, search, duplicates, workspaces and sessions all work.
 
-- **Hosting:** [`.github/workflows/pages.yml`](.github/workflows/pages.yml) builds the extension, then the landing site, and deploys it to GitHub Pages on every push to `main`. Turn it on once under **Settings → Pages → Source: GitHub Actions**. The site will then be at this repository's GitHub Pages address.
+- **Hosting:** [`.github/workflows/pages.yml`](.github/workflows/pages.yml) runs the tests, builds the extension and the landing site, and deploys to GitHub Pages on every push to `main`.
 - **Locally:** `npm run build && npm run site`, then serve `site/` (for example `python3 -m http.server --directory site`). The demo alone is at `demo.html` under `npm run dev`.
 
 <p align="center"><img src="landing/og.png" width="760" alt="The TabTidy landing page hero: oversized condensed headline over stacked tab-shaped folders with the popup" /></p>
