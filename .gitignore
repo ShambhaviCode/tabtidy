@@ -7,3 +7,10 @@ coverage/
 .e2e-profile/
 tests/e2e/out/
 site/
+
+# secrets and local env (none are used today; keep it that way)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
