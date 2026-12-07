@@ -473,11 +473,7 @@ For code changes:
 
 <br/>
 
-## 📄 License
 
-**No license has been chosen yet.** Until the owner adds one, all rights are reserved and the code isn't licensed for reuse.
-
-<br/>
 
 <div align="center">
 <img src="public/icons/icon-48.png" width="28" alt="" /><br/>
